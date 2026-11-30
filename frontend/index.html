@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PTT Switcher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div>
+          <h1>PTT Switcher</h1>
+          <span id="status" class="status" role="status">Подключение…</span>
+        </div>
+      </div>
+      <button id="toggle" class="primary" type="button" disabled>Включить PTT</button>
+    </header>
+
+    <section class="card audio-card" aria-labelledby="audio-heading">
+      <div class="meter-heading">
+        <h2 id="audio-heading">Уровень микрофона</h2>
+        <output id="level">−90.0 <small>dBFS</small></output>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div id="meter-bars"></div>
+        <span class="threshold-marker"></span>
+      </div>
+      <div class="meter-scale" aria-hidden="true"><span>−80 dBFS</span><span>0 dBFS</span></div>
+      <div class="device-settings">
+        <label for="microphone">Устройство ввода</label>
+        <div class="device-controls">
+          <select id="microphone" disabled></select>
+          <button type="button" id="refresh" disabled>Обновить список</button>
+          <button type="button" id="reconnect" disabled>Переподключить</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="settings">
+      <section class="card" aria-labelledby="trigger-heading">
+        <h2 id="trigger-heading">Срабатывание</h2>
+        <div class="setting">
+          <label for="threshold">Порог громкости</label>
+          <output for="threshold" id="threshold-value">−35 dBFS</output>
+          <input id="threshold" type="range" min="-80" max="-5" step="0.1" disabled>
+        </div>
+        <div class="setting">
+          <label for="release">Задержка отпускания</label>
+          <output for="release" id="release-value">220 мс</output>
+          <input id="release" type="range" min="30" max="1000" step="1" disabled>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hotkeys-heading">
+        <h2 id="hotkeys-heading">Горячие клавиши</h2>
+        <div class="binding"><span>Удерживать</span><button id="output-key" type="button" aria-label="Назначить кнопку удержания" disabled>F6</button></div>
+        <div class="binding"><span>Вкл. / выкл.</span><button id="toggle-key" type="button" aria-label="Назначить кнопку включения и выключения" disabled>F8</button></div>
+        <label class="check"><input id="repeat" type="checkbox" disabled>Автоповтор клавиатуры</label>
+        <p id="capture-hint" class="capture-hint" role="status" hidden>Нажмите клавишу или кнопку мыши. Esc — отмена.</p>
+      </section>
+    </div>
+
+    <section class="card tray-card" aria-labelledby="tray-heading">
+      <h2 id="tray-heading">Сворачивать в трей</h2>
+      <label class="check"><input id="tray-minimize" type="checkbox" disabled>При сворачивании</label>
+      <label class="check"><input id="tray-close" type="checkbox" disabled>При закрытии окна</label>
+    </section>
+    <p id="errors" role="status" hidden></p>
+  </main>
+</body>
+</html>
