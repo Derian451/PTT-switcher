@@ -1,0 +1,16 @@
+[package]
+name = "ptt-switcher"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cpal = "=0.18.2"
+enigo = { version = "=0.6.1", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tauri = { version = "2.12", default-features = false, features = ["wry", "custom-protocol", "tray-icon"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Media_Audio", "Win32_System_LibraryLoader", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+tauri-build = { version = "2", default-features = false, features = ["config-json"] }
+
